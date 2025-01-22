@@ -29,3 +29,7 @@ O tratamento envolvido na manipulação dos dados originais de preços podem ser
 3. Ajuste no nome de algumas colunas
 4. Transformação dos tipos de dados em colunas de datas
 5. Remoção de linhas redundantes (duplicatas)
+
+### 2.1.1 Garantindo a qualidade dos preços
+
+...
