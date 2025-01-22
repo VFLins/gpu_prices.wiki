@@ -20,7 +20,9 @@ Os dados de preços são provenientes de um banco de dados local, que é atualiz
 rscript render.R C:\caminho\para\o\banco\de\dados\price_indexr.db
 ```
 
-Isto cria um arquivo `frontend/assets/dbpath.rds` que é [ignorado pelo git](https://github.com/VFLins/gpu_prices/blob/main/.gitignore). Antes de começar a renderizar o documento, `backend/scripts/update_prices.R` coleta dados dos últimos 6 meses de preços, faz algumas manipulações, e guarda em `backend/data/prices.rds`, como serão sempre apenas os seis últimos meses, o tamanho deste arquivo não deve crescer significativametne com o tempo. Este arquivo binário está no formato [RDS](https://stat.ethz.ch/R-manual/R-devel/library/base/html/readRDS.html) e é acompanhado pelo Git, você pode fazer o *download* e ter uma boa amostra do que eu tenho no meu banco de dados.
+Isto cria um arquivo `frontend/assets/dbpath.rds` que é [ignorado pelo git](https://github.com/VFLins/gpu_prices/blob/main/.gitignore). Depois de fazer isso a primeira vez, só será necessário usar `rscript render.R`, já que o arquivo criado será usado para lembrar onde procurar pelo banco de dados, só é necessário fazer isso de novo quando o caminho para o arquivo mudar.
+
+Antes de começar a renderizar o documento, `backend/scripts/update_prices.R` coleta dados dos últimos 6 meses de preços, faz algumas manipulações, e guarda em `backend/data/prices.rds`, como serão sempre apenas os seis últimos meses, o tamanho deste arquivo não deve crescer significativametne com o tempo. Este arquivo binário está no formato [RDS](https://stat.ethz.ch/R-manual/R-devel/library/base/html/readRDS.html) e é acompanhado pelo Git, você pode fazer o *download* e ter uma boa amostra do que eu tenho no meu banco de dados.
 
 O tratamento envolvido na manipulação dos dados originais de preços podem ser conferidos diretamente no arquivo [`update_prices.R`](https://github.com/VFLins/gpu_prices/blob/main/backend/scripts/update_prices.R) por quem tiver um pouco de entendimento em programação (está escrito em R, mas não importa a linguagem que você conhece). Em resumo, o primeiro tratamento desses dados envolvem:
 
