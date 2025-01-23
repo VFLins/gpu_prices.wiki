@@ -1,5 +1,4 @@
-
-<details>
+<details open>
   <summary>
     <b><a href="https://github.com/VFLins/gpu_prices/wiki/Tratamento-de-dados">Tratamento de dados</b></a>
   </summary>
@@ -9,7 +8,7 @@
   </ol>
 </details>
 
-<details>
+<details open>
   <summary>
     <a href="https://github.com/VFLins/gpu_prices/wiki/Algoritmos"><b>Algoritmos</b></a>
   </summary>
@@ -17,7 +16,7 @@
   </ol>
 </details>
 
-<details>
+<details open>
   <summary>
     <a href="https://github.com/VFLins/gpu_prices/wiki/Algoritmos"><b>Elementos visuais</b></a>
   </summary>
