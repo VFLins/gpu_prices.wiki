@@ -45,13 +45,13 @@ Uma pessoa pode tomar a decisão de adquirir uma placa de vídeo para qualquer u
 
 ### 2.2.1 Dados de desempenho em jogos
 
-A principal medida de desempenho em jogos eletrônicos é o _FPS médio¹_, essa métrica é obtida quando uma placa de vídeo é testa em uma seleção de jogos de alta demanda gráfica, é obtido uma FPS médio para cada jogo, e em seguida uma "*média das médias*", o resultado será um número que serve como indicador de desempenho da placa de vídeo.
+A principal medida de desempenho em jogos eletrônicos é o _FPS médio¹_. Essa métrica é obtida quando uma placa de vídeo é testada em uma seleção de jogos de alta demanda gráfica, resultando num FPS médio para cada jogo e, em seguida, numa "média das médias". O resultado é um número que serve como indicador de desempenho da placa de vídeo.
 
-Praticamente todos os jogos que possuem algum nível de demanda gráfica relevante incluem opções de efeitos visuais, o jogador pode escolher uma configuração que garante mais efeitos visuais quando o desempenho de sua placa de vídeo permite oferecer uma experiência fluida com bons visuais, mas em um hardware mais limitado, pode ser necessário remover alguns efeitos visuais para chegar em uma fluidez desejável. O nível mínimo que se considera jogável são 30 FPS, mas o ideal é que sua placa de vídeo consiga fazer 60 FPS ou mais.
+Praticamente todos os jogos que possuem algum nível relevante de demanda gráfica incluem opções de efeitos visuais. O jogador pode escolher uma configuração que garante mais efeitos visuais quando o desempenho de sua placa de vídeo permite oferecer uma experiência fluida com bons visuais. Em um hardware mais limitado, pode ser necessário remover alguns efeitos visuais para atingir a fluidez desejada. O nível mínimo considerado jogável são 30 FPS, mas o ideal é que sua placa de vídeo consiga fazer 60 FPS ou mais.
 
-Para se produzir um conjunto de dados de desempenho em jogos como esse, seria necessário que alguém tenha todas estas placas e todos estes jogos, para que possa fazer uma bateria de testes para cada placa de vídeo. Isto não é fazível para uma pessoa comum, mas pode ser para uma empresa que trabalha com isso, por isso o conjunto de dados usado para esta métrica vem de produtores de conteúdos relacionados à hardware.
+Para se produzir um conjunto de dados de desempenho em jogos como esse, seria necessário que alguém tivesse todas essas placas e todos esses jogos, para fazer uma bateria de testes para cada placa de vídeo. Isto não é factível para uma pessoa comum, mas pode ser para uma empresa que trabalha com isso. Portanto, o conjunto de dados usado para essa métrica vem de produtores de conteúdos relacionados a hardware.
 
-Existem muitos destes espalhados pelo mundo, mas nem todos deixam seus conjuntos de dados para ser facilmente coletados, elencando alguns que disponibilizam seus dados publicamente, ordenado a partir daqueles onde é mais fácil coletar (esta lista não é nada exaustiva):
+Existem muitos desses produtores espalhados pelo mundo, mas nem todos deixam seus conjuntos de dados acessíveis para coleta. Alguns que disponibilizam seus dados publicamente, ordenados a partir de onde é mais fácil coletar (esta lista não é exaustiva) são:
 
 1. Tom's Hardware
 2. TechPowerUp
@@ -59,15 +59,17 @@ Existem muitos destes espalhados pelo mundo, mas nem todos deixam seus conjuntos
 4. Adrenaline
 5. Notebookcheck
 
-O **Indicador de Preços das GPUs** atualmente usa dados do Tom's Hardware justamente por [esta tabela](https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html) imbutida na página, que torna os dados mais fáceis de serem coletados, os demais portais costumam colocar estes dados em imagens em vez de texto e/ou espalhados por muitas páginas diferentes em vez de uma só, o que torna complicada a coleta e manutenção do conjunto de dados.
+O Indicador de Preços das GPUs atualmente usa dados do Tom's Hardware justamente por causa das tabelas embutidas [nesta página](https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html), que torna os dados mais fáceis de serem coletados. Os demais portais costumam colocar esses dados em imagens em vez de texto e/ou espalhados por muitas páginas diferentes, o que complica a coleta e manutenção do conjunto de dados.
 
-Acessando a tabela do Tom's Hardware, você poderaá perceber que nem todos os espeços estão preenchidos com dados, e que alguns modelos de placas de vídeo podem não estar presentes lá, esta falha pode ser "emendada" ao adicionar dados de outras fontes, mas infelizmente isto pode introduzir imprecisões nas comparações entre o desempenho das placas de vídeo por diferenças entre as metodologias e os demais componentes dos computadores usados nos testes.
+A coleta desses dados é feita no Python com o [`update_benchmarks.py`](https://github.com/VFLins/gpu_prices/blob/main/backend/scripts/update_benchmarks.py). Essa rotina é executada manualmente e coleta os dados da tabela incorporada na página, armazenando-os em dois arquivos CSV: [`tomshardware_raster_avg_fps.csv`](https://github.com/VFLins/gpu_prices/blob/main/backend/data/tomshardware_raster_avg_fps.csv) para o desempenho sem Ray Tracing e [`tomshardware_rt_avg_fps.csv`](https://github.com/VFLins/gpu_prices/blob/main/backend/data/tomshardware_rt_avg_fps.csv) para o desempenho com Ray Tracing habilitado. Sempre que o script é executado, o conteúdo dos arquivos CSV é completamente substituído.
+
+Acessando a tabela do Tom's Hardware, você poderá perceber que nem todos os espaços estão preenchidos com dados e que alguns modelos de placas de vídeo podem não estar presentes. Esta falha pode ser "emendada" adicionando dados de outras fontes, mas infelizmente isso pode introduzir imprecisões nas comparações entre o desempenho das placas de vídeo devido a diferenças nas metodologias e nos componentes dos computadores usados nos testes.
 
 > [!IMPORTANT]
-> **Adição futura:** O custo de ter imprecisões pode ser maior do que não ter nenhum dado para usar, o fato de apenas uma fonte de dados ser usada atualmente é considerada uma limitação do projeto, no futuro, mais fontes de dados serão adicionadas, como redundâncias. Ao encontrar ausência em um dado da fonte principal, procura-se na secundária, terciária, e assim por diante, buscando maximizar a quantidade de informação disponível.
+> **Adição futura:** O custo de ter imprecisões pode ser maior do que não ter nenhum dado para usar. O fato de apenas uma fonte de dados ser utilizada atualmente é considerado uma limitação do projeto. No futuro, mais fontes de dados serão adicionadas como redundâncias. Ao encontrar uma ausência de dados na fonte principal, busca-se na secundária, terciária, e assim por diante, visando maximizar a quantidade de informação disponível.
 
 > [!NOTE]
-> 1. **FPS** (_Frames per second_), é uma medida de quantas imagens uma placa de vídeo consegue produzir por segundo enquanto processa uma cena gráfica. Uma placa de vídeo mais poderosa conseguirá produzir mais imagens por segundo, tornado a experiência de _gameplay_ mais fluida, e portanto é mais desejável que uma menos poderosa, mas o custo de aquisição mais alto pode deixar o _gamer_ indeciso sobre qual placa de vídeo seria ideal para a sua necessidade.
+> 1. FPS (_frames per second_) é uma medida de quantas imagens uma placa de vídeo consegue produzir por segundo enquanto processa uma cena gráfica. Uma placa de vídeo mais poderosa conseguirá produzir mais imagens por segundo, tornando a experiência de gameplay mais fluida. Portanto, uma placa de vídeo mais poderosa é mais desejável do que uma menos poderosa, mas o custo de aquisição mais alto pode deixar o gamer indeciso sobre qual placa de vídeo seria ideal para suas necessidades.
 
 ### 3.1.1 Garantindo a qualidade dos preços
 
