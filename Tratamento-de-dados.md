@@ -45,7 +45,7 @@ Uma pessoa pode tomar a decisão de adquirir uma placa de vídeo para qualquer u
 
 ### 2.2.1 Dados de desempenho em jogos
 
-A principal medida de desempenho em jogos eletrônicos é o _FPS médio¹_. Essa métrica é obtida quando uma placa de vídeo é testada em uma seleção de jogos de alta demanda gráfica, resultando num FPS médio para cada jogo e, em seguida, numa "média das médias". O resultado é um número que serve como indicador de desempenho da placa de vídeo.
+A principal medida de desempenho em jogos eletrônicos é o _[FPS](https://pt.wikipedia.org/wiki/Quadros_por_segundo) médio¹_. Essa métrica é obtida quando uma placa de vídeo é testada em uma seleção de jogos de alta demanda gráfica, resultando num FPS médio para cada jogo e, em seguida, numa "média das médias". O resultado é um número que serve como indicador de desempenho da placa de vídeo.
 
 Praticamente todos os jogos que possuem algum nível relevante de demanda gráfica incluem opções de efeitos visuais. O jogador pode escolher uma configuração que garante mais efeitos visuais quando o desempenho de sua placa de vídeo permite oferecer uma experiência fluida com bons visuais. Em um hardware mais limitado, pode ser necessário remover alguns efeitos visuais para atingir a fluidez desejada. O nível mínimo considerado jogável são 30 FPS, mas o ideal é que sua placa de vídeo consiga fazer 60 FPS ou mais.
 
@@ -57,7 +57,7 @@ O conjunto de dados usado para essa métrica vem de produtores de conteúdos rel
 4. Adrenaline
 5. Notebookcheck
 
-O Indicador de Preços das GPUs atualmente usa dados do Tom's Hardware, justamente por causa das tabelas embutidas [nesta página](https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html), que torna os dados mais fáceis de serem coletados. Os demais portais costumam colocar esses dados em imagens em vez de texto e/ou espalhados por muitas páginas diferentes, o que complica a coleta e manutenção do conjunto de dados.
+O **Indicador de Preços das GPUs** atualmente usa dados do Tom's Hardware, justamente por causa das tabelas embutidas [nesta página](https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html), que torna os dados mais fáceis de serem coletados. Os demais portais costumam colocar esses dados em imagens em vez de texto e/ou espalhados por muitas páginas diferentes, o que complica a coleta e manutenção do conjunto de dados.
 
 A coleta desses dados é feita no Python com o [`update_benchmarks.py`](https://github.com/VFLins/gpu_prices/blob/main/backend/scripts/update_benchmarks.py). Essa rotina é executada manualmente e coleta os dados da tabela incorporada na página, armazenando-os em dois arquivos CSV: [`tomshardware_raster_avg_fps.csv`](https://github.com/VFLins/gpu_prices/blob/main/backend/data/tomshardware_raster_avg_fps.csv) para o desempenho sem Ray Tracing, e [`tomshardware_rt_avg_fps.csv`](https://github.com/VFLins/gpu_prices/blob/main/backend/data/tomshardware_rt_avg_fps.csv) para o desempenho com Ray Tracing habilitado. Sempre que o script é executado, o conteúdo dos arquivos CSV é completamente substituído.
 
@@ -65,9 +65,6 @@ Acessando a tabela do Tom's Hardware, você poderá perceber que nem todos os es
 
 > [!IMPORTANT]
 > **Adição futura:** Não ter nenhum dado para usar é um problema maior que as possíveis imprecisões que podem surgir por usar muitas fontes de dados, o fato de apenas uma fonte de dados ser utilizada atualmente é considerado uma limitação do projeto. No futuro, mais fontes de dados serão adicionadas como redundâncias. Ao encontrar uma ausência de dados na fonte principal, busca-se na secundária, terciária, e assim por diante, visando maximizar a quantidade de informação disponível.
-
-> [!NOTE]
-> 1. FPS (_frames per second_) é uma medida de quantas imagens uma placa de vídeo consegue produzir por segundo enquanto processa uma cena gráfica. Uma placa de vídeo mais poderosa conseguirá produzir mais imagens por segundo, tornando a experiência de gameplay mais fluida. Portanto, uma placa de vídeo mais poderosa é mais desejável do que uma menos poderosa, mas o custo de aquisição mais alto pode deixar o gamer indeciso sobre qual placa de vídeo seria ideal para suas necessidades.
 
 ### 3.1.1 Garantindo a qualidade dos preços
 
