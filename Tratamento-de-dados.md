@@ -74,7 +74,7 @@ Os dados que podem ser baixados são anonimizados de certa maneira, já que não
 
 Outra coisa para se levar em consideração é a variável `compute type` que podemos especificar na consulta. O Compute Type é uma API que permite o Blender acessar toda a capacidade de uma GPU, e sua escolha depende do fabricante do chip, sendo:
 
-* CUDA e OPTIX para _GeForce GTX_ e *GeForce RTX* da NVidia, respectivamente
+* CUDA e OPTIX para _GeForce GTX_ e *GeForce RTX* da Nvidia, respectivamente
 * HIP para placas _Radeon_ da AMD
 * OPEN API para placas _Arc_ da Intel
 * METAL para chips gráficos integrados da Apple
