@@ -68,7 +68,17 @@ Acessando a tabela do Tom's Hardware, você poderá perceber que nem todos os es
 
 ### 2.2.2 Dados de desempenho em codificação de vídeo
 
-Este é um dos pontos onde é mais difícil de se obter dados, atualmente usamos apenas os dados do [Cinebench](https://www.maxon.net/en/tech-info-cinebench), que a partir da versão de 2024 passou a incluir teste de GPU usando a engine de Renderização de 3D e vídeo do [Redshift](https://www.maxon.net/en/redshift), que são ambos da mesma empresa. Até um certo tempo, não existia um site dedicado à divulgar os dados de benchmarks, então eu usei dados "garimpados" pelo [CG Director](https://www.cgdirector.com/redshift-benchmark-results/).
+Este é um dos pontos onde é mais difícil de se obter dados, atualmente usamos apenas os dados do [Cinebench](https://www.maxon.net/en/tech-info-cinebench), que a partir da versão de 2024 passou a incluir teste de GPU usando a engine de Renderização de 3D e vídeo do [Redshift](https://www.maxon.net/en/redshift), que são ambos da mesma empresa.
+
+Ainda parece um pouco nebuloso para mim o que tem mais impacto nesse benchmark do Cinebench, se tem mais impacto a capacidade de processar shaders 3D ou se tem mais impacto a capacidade de codificar vídeo, porque aparentemente este software Redshift é capaz de acelerar ambos, também não consegui encontrar nenhuma documentação especificando isso, mas como os dados de desempenho são mais escassos na parte de codificação de vídeo, eu decidi deixar esses dados nesta categoria.
+
+Até um certo tempo, não existia um site dedicado à divulgar os dados de benchmarks, então eu usei dados "garimpados" pelo [CG Director](https://www.cgdirector.com/redshift-benchmark-results/). A coleta desses foi mais simples ainda, percebi que conseguia copiá-los e colar em uma planilha sem ter que fazer muitos ajustes depois disso, os dados estão na planilha [`prods.xslx`](https://github.com/VFLins/gpu_prices/blob/main/backend/data/prods.xlsx), na tabela "videos".
+
+Os dados na fonte estão em "tempo de renderização", esta é uma medida que quanto _menor_, melhor, mas é mais desejável que seja uma medida _maior é melhor_ para se encaixar no modelo de recomendação, para isso eu usei uma fórmula simples, em que o score ($S$) é simplesmente 100 mil dividido pelo tempo ($T$) em segundos:
+
+$$
+S = \frac{100000}{T}
+$$
 
 > [!IMPORTANT]
 > **Adição futura:** Temos uma fonte de dados "mais oficial" para os dados do Cinebench, o [Drop and Render](https://dropandrender.com/cinebench-benchmarks/), que é uma fazenda de Render e disponibiliza esses dados como uma forma de manter transparência no seu sistema de precificação. Outra possível fonte é o [PugetBench](https://benchmarks.pugetsystems.com/benchmarks/?age=0&benchmark=&application=premiere&specs=geforce+rtx+3050#results-table), mas ainda não conheço bem sua metodologia e a natureza dos dados divulgados.
