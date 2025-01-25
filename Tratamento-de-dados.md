@@ -66,9 +66,9 @@ Acessando a tabela do Tom's Hardware, você poderá perceber que nem todos os es
 > [!IMPORTANT]
 > **Adição futura:** Não ter nenhum dado para usar é um problema maior que as possíveis imprecisões que podem surgir por usar muitas fontes de dados, o fato de apenas uma fonte de dados ser utilizada atualmente é considerado uma limitação do projeto. No futuro, mais fontes de dados serão adicionadas como redundâncias. Ao encontrar uma ausência de dados na fonte principal, busca-se na secundária, terciária, e assim por diante, visando maximizar a quantidade de informação disponível.
 
-## 2.3 Dados de desempenho em 3D
+### 2.2.2 Dados de desempenho em 3D
 
-Felizmente, o maior software de criação e animação de modelos 3D é o Blender, trata-se de um software livre e open-source mantido pela [Blender Foundation](https://www.blender.org/about/foundation/). Além do Blender, esta organização também oferece um [programa de benchmarks](https://opendata.blender.org/), e disponibiliza publicamente os dados de desenpenho coletados pelos seus usuários. Podemos simplesmente fazer uma consulta, e teremos um link de download em formato CSV direto no site, sem necessidade de [web scraping](https://pt.wikipedia.org/wiki/Web_scraping).
+Felizmente, o maior software de criação e animação de modelos 3D é o **Blender**, trata-se de um software livre e open-source mantido pela [Blender Foundation](https://www.blender.org/about/foundation/). Além do Blender, esta organização também oferece um [programa de benchmarks](https://opendata.blender.org/), e disponibiliza publicamente os dados de desenpenho coletados pelos seus usuários. Podemos simplesmente fazer uma consulta, e teremos um link de download em formato CSV direto no site, sem necessidade de [web scraping](https://pt.wikipedia.org/wiki/Web_scraping).
 
 Os dados que podem ser baixados são anonimizados de certa maneira, já que não podemos ter as informações especfíficas de todo o Hardware em que o benchmark foi executado, ou de o quem fez, mas podemos ter uma estatística da mediana de desempenho ao longo dos testes realizados, e isso é exatamente o que procuramos.
 
@@ -78,6 +78,13 @@ Outra coisa para se levar em consideração é a variável `compute type` que po
 * HIP para placas _Radeon_ da AMD
 * OPEN API para placas _Arc_ da Intel
 * METAL para chips gráficos integrados da Apple
+
+Outro software conhecido para criação 3D é o [**V-Ray**](https://www.chaos.com/pt/vray?srsltid=AfmBOopVZcAO9LufthVVS-AjySd5asktlkp7d4YLKUMAtnCv2alAu_ek), felizmente, a empresa responsável por ele também oferece uma página com dados de Benchmarks coletados pelos seus usuários, não existe esta distinção de _compute types_ em seu conjunto de dados, mas existem benchmarks com múltiplas GPUs, como o intuito do **Indicador de Preços das GPUs** é de oferecer comparações 1 a 1, não usamos estes dados.
+
+No caso do V-Ray, não conseguimos fazer o download dos dados convenientemente como no site do Blender, então recorremos ao _web scraping_ com o script de python [`update_benchmarks.py`](https://github.com/VFLins/gpu_prices/blob/main/backend/scripts/update_benchmarks.py) para automatizar esta coleta. Infelizmente não é possível coletar todos os dados necessarios de uma vez, então o processo de coleta envolve uma pesquisa diferente para cada linha a ser inserida no conjunto de dados em um processo iterativo.
+
+> [!IMPORTANT]
+> **Adição futura:** atualmente, a rotina de dados de benchmarks do V-Ray 5 está desatualizada, atualmente existem dados do V-Ray 6 que não são coletados, além de que esta rotina usa uma automação de [_headless browser_](https://pt.stackoverflow.com/questions/429985/o-que-%C3%A9-headless-browser) em vez de uma sequência de [_GET requests_](https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Methods/GET) de HTTP (mais simples, e potencialmente mais rápido)
 
 ### 3.1.1 Garantindo a qualidade dos preços
 
