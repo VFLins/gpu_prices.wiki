@@ -66,6 +66,19 @@ Acessando a tabela do Tom's Hardware, você poderá perceber que nem todos os es
 > [!IMPORTANT]
 > **Adição futura:** Não ter nenhum dado para usar é um problema maior que as possíveis imprecisões que podem surgir por usar muitas fontes de dados, o fato de apenas uma fonte de dados ser utilizada atualmente é considerado uma limitação do projeto. No futuro, mais fontes de dados serão adicionadas como redundâncias. Ao encontrar uma ausência de dados na fonte principal, busca-se na secundária, terciária, e assim por diante, visando maximizar a quantidade de informação disponível.
 
+## 2.3 Dados de desempenho em 3D
+
+Felizmente, o maior software de criação e animação de modelos 3D é o Blender, trata-se de um software livre e open-source mantido pela [Blender Foundation](https://www.blender.org/about/foundation/). Além do Blender, esta organização também oferece um [programa de benchmarks](https://opendata.blender.org/), e disponibiliza publicamente os dados de desenpenho coletados pelos seus usuários. Podemos simplesmente fazer uma consulta, e teremos um link de download em formato CSV direto no site, sem necessidade de [web scraping](https://pt.wikipedia.org/wiki/Web_scraping).
+
+Os dados que podem ser baixados são anonimizados de certa maneira, já que não podemos ter as informações especfíficas de todo o Hardware em que o benchmark foi executado, ou de o quem fez, mas podemos ter uma estatística da mediana de desempenho ao longo dos testes realizados, e isso é exatamente o que procuramos.
+
+Outra coisa para se levar em consideração é a variável `compute type` que podemos especificar na consulta. O Compute Type é uma API que permite o Blender acessar toda a capacidade de uma GPU, e sua escolha depende do fabricante do chip, sendo:
+
+* CUDA e OPTIX para _GeForce GTX_ e *GeForce RTX* da NVidia, respectivamente
+* HIP para placas _Radeon_ da AMD
+* OPEN API para placas _Arc_ da Intel
+* METAL para chips gráficos integrados da Apple
+
 ### 3.1.1 Garantindo a qualidade dos preços
 
 ...
