@@ -66,7 +66,14 @@ Acessando a tabela do Tom's Hardware, você poderá perceber que nem todos os es
 > [!IMPORTANT]
 > **Adição futura:** Não ter nenhum dado para usar é um problema maior que as possíveis imprecisões que podem surgir por usar muitas fontes de dados, o fato de apenas uma fonte de dados ser utilizada atualmente é considerado uma limitação do projeto. No futuro, mais fontes de dados serão adicionadas como redundâncias. Ao encontrar uma ausência de dados na fonte principal, busca-se na secundária, terciária, e assim por diante, visando maximizar a quantidade de informação disponível.
 
-### 2.2.2 Dados de desempenho em 3D
+### 2.2.2 Dados de desempenho em codificação de vídeo
+
+Este é um dos pontos onde é mais difícil de se obter dados, atualmente usamos apenas os dados do [Cinebench](https://www.maxon.net/en/tech-info-cinebench), que a partir da versão de 2024 passou a incluir teste de GPU usando a engine de Renderização de 3D e vídeo do [Redshift](https://www.maxon.net/en/redshift), que são ambos da mesma empresa. Até um certo tempo, não existia um site dedicado à divulgar os dados de benchmarks, então eu usei dados "garimpados" pelo [CG Director](https://www.cgdirector.com/redshift-benchmark-results/).
+
+> [!IMPORTANT]
+> **Adição futura:** Temos uma fonte de dados "mais oficial" para os dados do Cinebench, o [Drop and Render](https://dropandrender.com/cinebench-benchmarks/), que é uma fazenda de Render e disponibiliza esses dados como uma forma de manter transparência no seu sistema de precificação. Outra possível fonte é o [PugetBench](https://benchmarks.pugetsystems.com/benchmarks/?age=0&benchmark=&application=premiere&specs=geforce+rtx+3050#results-table), mas ainda não conheço bem sua metodologia e a natureza dos dados divulgados.
+
+### 2.2.3 Dados de desempenho em 3D
 
 Felizmente, o maior software de criação e animação de modelos 3D é o **Blender**, trata-se de um software livre e open-source mantido pela [Blender Foundation](https://www.blender.org/about/foundation/). Além do Blender, esta organização também oferece um [programa de benchmarks](https://opendata.blender.org/), e disponibiliza publicamente os dados de desenpenho coletados pelos seus usuários. Podemos simplesmente fazer uma consulta, e teremos um link de download em formato CSV direto no site, sem necessidade de [web scraping](https://pt.wikipedia.org/wiki/Web_scraping).
 
