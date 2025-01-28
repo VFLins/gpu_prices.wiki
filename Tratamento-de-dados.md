@@ -103,6 +103,14 @@ No caso do V-Ray, não conseguimos fazer o download dos dados convenientemente c
 > [!IMPORTANT]
 > **Adição futura:** atualmente, a rotina de dados de benchmarks do V-Ray 5 está desatualizada, atualmente existem dados do V-Ray 6 que não são coletados, além de que esta rotina usa uma automação de [_headless browser_](https://pt.stackoverflow.com/questions/429985/o-que-%C3%A9-headless-browser) em vez de uma sequência de [_GET requests_](https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Methods/GET) de HTTP (mais simples, e potencialmente mais rápido)
 
-### 3.1.1 Garantindo a qualidade dos preços
+### 2.2.4 Dados de desempenho em IA Generativa
+
+Este é outro caso em que é muito difícil encontrar dados, eu preenchi manualmente a tabela `gen_ai` do conjunto de dados [`prods.xlsx`] com os dados presentes nos gráficos desta [publicação do Tom's Hardware](https://www.tomshardware.com/pc-components/gpus/stable-diffusion-benchmarks). A unidade de medida usada por eles é "imagens geradas por minuto", em vez de "tempo para renderizar uma imagem", o que ajuda no algoritmo de recomendação.
+
+Existe a possibilidade de que a performance medida não seja totalmente coerente com a capacidade das placas de vídeo, atualmente o [suporte à aceleração de GPUs do TensorFlow](https://www.tensorflow.org/install/gpu?hl=pt-br#hardware_requirements) se dá apenas à placas de vídeo da Nvidia. Infelizmente não conheço nenhum banco dados aberto que tenha este tipo de informação, além da publicação mencionada, talvez tenhamos que esperar mais até que estas coisas comecem a aparecer, ou já existe apenas não encontrei.
+
+# 3 Garantindo a qualidade
+
+## 3.1.1 Garantindo a qualidade dos preços
 
 ...
