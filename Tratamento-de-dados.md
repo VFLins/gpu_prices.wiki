@@ -111,10 +111,20 @@ Existe a possibilidade de que a performance medida não seja totalmente coerente
 
 # 3 Garantindo a qualidade
 
-Não existe sentido em usar o Indicador de preços das GPUs se os dados não forem confiáveis, os dados de preço devem ser bem representativos dos preços atuais destes produtos, dados de demanda devem representar a procura por essas GPUs adequadamente, e os dados de desemepnho... acho que já deu para entender.
+Não faz sentido usar o Indicador de Preços das GPUs se os dados não forem confiáveis. Os dados de preço devem ser bem representativos dos preços atuais desses produtos, os dados de demanda devem representar adequadamente a procura por essas GPUs e os dados de desempenho... Acho que já deu para entender.
 
-O maior desafio está em manter a qualidade dos dados que mudam ao longo do tempo, felizmente o desempenho das placas de vídeo tende a se manter igual ao longo do tempo, salvo algums excessões, como a linha Alchemist das Intel Arc com ganhos de performance a cada [lançamento de Drivers](https://downloadmirror.intel.com/845887/ReleaseNotes_101.6557_101.6262.pdf). Mas normalmente a maior preocupação relacionada à qualidade se dá principalmente em relação aos dados de preços, mas um pouco também aos dados de consumo (curiosamente os mais importantes para a construção do índice de preços).
+O maior desafio está em manter a qualidade dos dados que mudam ao longo do tempo. Felizmente, o desempenho das placas de vídeo tende a se manter igual ao longo do tempo, salvo algumas exceções, como a linha Alchemist das Intel Arc, que apresenta ganhos de performance a cada [lançamento de drivers](https://downloadmirror.intel.com/845887/ReleaseNotes_101.6557_101.6262.pdf).
+
+Normalmente, a maior preocupação relacionada à qualidade se dá principalmente em relação aos dados de preços, mas também um pouco aos dados de consumo (curiosamente, os mais importantes para a construção do índice de preços).
 
 ## 3.1 Garantindo a qualidade dos dados de preços
+
+Existem duas etapas empregadas que contribuem para a qualidade dos dados de preços. A primeira se dá diretamente na coleta dos dados, e a outra está presente na preparação do conjunto de dados, no script `setup_data.R`. Vamos descobrir como isso é feito a seguir.
+
+### 3.1.1 Qualidade na coleta
+
+OOs preços são coletados a partir do meu outro projeto de Python, [Price Indexr](https://github.com/VFLins/price_indexr), que coleta dados do Google Shopping e do Bing Compras. Em sua construção, inclui filtros para garantir que os preços coletados apontem corretamente para o produto indicado. Por exemplo, você pode procurar por um modelo específico de uma "Radeon 7600" no Google Shopping e receber uma "Radeon 7600 XT" nos resultados. Ao configurar a coleta de preços da "Radeon 7600", podemos incluir o filtro "XT" para impedir que se atribua o preço de uma "Radeon 7600 XT" ao modelo mais simples.
+
+### 3.1.2 Qualidade no pré-processamento
 
 ...
