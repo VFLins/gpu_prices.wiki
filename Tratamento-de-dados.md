@@ -111,6 +111,10 @@ Existe a possibilidade de que a performance medida não seja totalmente coerente
 
 # 3 Garantindo a qualidade
 
-## 3.1.1 Garantindo a qualidade dos preços
+Não existe sentido em usar o Indicador de preços das GPUs se os dados não forem confiáveis, os dados de preço devem ser bem representativos dos preços atuais destes produtos, dados de demanda devem representar a procura por essas GPUs adequadamente, e os dados de desemepnho... acho que já deu para entender.
+
+O maior desafio está em manter a qualidade dos dados que mudam ao longo do tempo, felizmente o desempenho das placas de vídeo tende a se manter igual ao longo do tempo, salvo algums excessões, como a linha Alchemist das Intel Arc com ganhos de performance a cada [lançamento de Drivers](https://downloadmirror.intel.com/845887/ReleaseNotes_101.6557_101.6262.pdf). Mas normalmente a maior preocupação relacionada à qualidade se dá principalmente em relação aos dados de preços, mas um pouco também aos dados de consumo (curiosamente os mais importantes para a construção do índice de preços).
+
+## 3.1 Garantindo a qualidade dos dados de preços
 
 ...
