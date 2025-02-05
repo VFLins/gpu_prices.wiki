@@ -123,7 +123,9 @@ Existem duas etapas empregadas que contribuem para a qualidade dos dados de pre�
 
 ### 3.1.1 Qualidade na coleta
 
-OOs preços são coletados a partir do meu outro projeto de Python, [Price Indexr](https://github.com/VFLins/price_indexr), que coleta dados do Google Shopping e do Bing Compras. Em sua construção, inclui filtros para garantir que os preços coletados apontem corretamente para o produto indicado. Por exemplo, você pode procurar por um modelo específico de uma "Radeon 7600" no Google Shopping e receber uma "Radeon 7600 XT" nos resultados. Ao configurar a coleta de preços da "Radeon 7600", podemos incluir o filtro "XT" para impedir que se atribua o preço de uma "Radeon 7600 XT" ao modelo mais simples.
+Os preços são coletados a partir do meu outro projeto de Python, [Price Indexr](https://github.com/VFLins/price_indexr), que coleta dados do Google Shopping e do Bing Compras. Em sua construção, inclui filtros para garantir que os preços coletados apontem corretamente para o produto indicado. Por exemplo, você pode procurar por um modelo específico de uma "Radeon 7600" no Google Shopping e receber uma "Radeon 7600 XT" nos resultados. Ao configurar a coleta de preços da "Radeon 7600", podemos incluir o filtro "XT" para impedir que se atribua o preço de uma "Radeon 7600 XT" ao modelo mais simples.
+
+O mesmo vale no caminho contrário, quando se faz a pesquisa por uma "Radeon 7600 XT", o `Price Indexr` exige que cada "_palavra_" individualmente esteja presente no título do anúncio (neste caso, "7600" também é uma palavra), antes de inserir um resultado no banco de dados. Isto é chamado de _filtro postivo_, uma vez que exige a presença de uma palavra, enquanto que no caso anterior, o _filtro negativo_ exige a sua ausência.
 
 ### 3.1.2 Qualidade no pré-processamento
 
