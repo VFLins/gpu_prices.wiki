@@ -129,4 +129,23 @@ O mesmo vale no caminho contrário, quando se faz a pesquisa por uma "Radeon 760
 
 ### 3.1.2 Qualidade no pré-processamento
 
+Quando os dados do `Price Indexr` são ingeridos através do script `update_prices.R`, algumas pequenas correções são feitas no conjunto de dados:
+
+1. **Remoção de linhas duplicadas:** Não são muitas vezes, mas pode acontecer de o `Price Indexr` pegar o mesmo preço na mesma loja e no mesmo dia, isto é considerado uma informação redundante, então simplesmente removemos estas linhas duplicadas sem sentir remorso;
+2. **Colunas de data e horário:** O banco de dados usado pelo `Price Indexr` é SQLite, ele é muito confiável, leve e fácil de mexer, mas não consegue guardar datas em um formato de dedicado para datas, apenas texto formatado como data. Isto nos faz ter que converter estas colunas de data no [formato apropriado](https://www.rdocumentation.org/packages/base/versions/3.6.2/topics/as.POSIX*) para ser usado adequadamente nas próximas etapas de tratamento de dados;
+
+Após receber este leve tratamento, nós criamos o [`prices.rds`](https://github.com/VFLins/gpu_prices/tree/main/backend/data), que contém todos os dados de preços que serão usados posteriormente no Indicador de preços das GPUs, mas isto não é tudo o que fazemos com ele.
+
+### 3.1.3 Filtrando os preços pelas lojas
+
+O `prices.rds` intencionalmente inclui dados de lojas nacionais e de importação, de produtos novos e usados, mas atualmente só usamos dados de produtos novos vendidos em lojas nacionais, por isso, fazemos a remoção de lojas que não se encaixam nesse critério. Ainda não há nenhum algoritmo para identificar isto automaticamente, fazemos esta distinção listando explicitamente os nomes das lojas diretamente no código em [`setup_data.R`](https://github.com/VFLins/gpu_prices/blob/main/frontend/scripts/setup_data.R), seria mais fácil simplesmente listar as lojas "fazedoras de preço" no mercado nacional, porque seria uma lista bem menor de se escrever, mas isto traria algumas más consequências:
+
+- Diminuiria a quantidade e variedade de lojas e preços que poderíamos listar no Indicador de Preços das GPUs;
+- Esta ferramenta agiria em favor dos varejistas estabelecidos, descartando possíveis boas ofertas de seus concorrentes e desfavorecendo a competição que já não é favorável;
+
+Infelizmente esta abordagem não é isenta de pontos negativos, o maior deles é o fato de demandar mais atenção, pois o atraso na atualização da lista de lojas pode deixar o Indicador de Preços das GPUs mostrando algum preço incorreto por algum tempo.
+
+> [!IMPORTANT]
+> **Adição futura:** É possível usar a lista de lojas estabelecidas para identificar, através de algoritmo, uma faixa de preços plausível para um determinado modelo de placa de vídeo. Isto pode mitigar o ponto negativo da abordagem atual, mas sem perder seus benefícios, já que podemos aceitar qualquer loja que anuncia o mesmo produto dentro desta faixa de _preços coerentes_.
+
 ...
