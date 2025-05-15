@@ -65,6 +65,7 @@ Acessando a tabela do Tom's Hardware, você poderá perceber que nem todos os es
 
 > [!IMPORTANT]
 > **Adição futura:** Não ter nenhum dado para usar é um problema maior que as possíveis imprecisões que podem surgir por usar muitas fontes de dados, o fato de apenas uma fonte de dados ser utilizada atualmente é considerado uma limitação do projeto. No futuro, mais fontes de dados serão adicionadas como redundâncias. Ao encontrar uma ausência de dados na fonte principal, busca-se na secundária, terciária, e assim por diante, visando maximizar a quantidade de informação disponível.
+> - [x] Adicionado a partir de [15/05/2025](https://github.com/VFLins/gpu_prices/commit/94791d755f000a2f3b8aa18a98134d5c98cc8fd5)
 
 ### 2.2.2 Dados de desempenho em codificação de vídeo
 
